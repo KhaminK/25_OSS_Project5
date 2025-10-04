@@ -33,7 +33,7 @@ const UserList = ({ userData, fetchAllUsers, deleteUser, updateUser }) => {
 
   // fetch all user list
   const getAllUsers = () => {
-    fetch("http://localhost:3001/users")
+    fetch("https://68ddd2dcd7b591b4b78d953a.mockapi.io/keshi/users")
       .then((response) => response.json())
       .then((data) => fetchAllUsers(data))
       .catch((error) => console.log(error));
@@ -41,7 +41,7 @@ const UserList = ({ userData, fetchAllUsers, deleteUser, updateUser }) => {
 
   // clicking confirm delete on modal
   const confirmDelete = () => {
-    fetch(`http://localhost:3001/users/${selectedUser.id}`, {
+    fetch(`https://68ddd2dcd7b591b4b78d953a.mockapi.io/keshi/users/${selectedUser.id}`, {
       method: "DELETE",
       headers: {
         "Content-Type": "application/json",
@@ -60,7 +60,7 @@ const UserList = ({ userData, fetchAllUsers, deleteUser, updateUser }) => {
 
   // clicking confirm update on modal
   const confirmUpdate = () => {
-    fetch(`http://localhost:3001/users/${selectedUser.id}`, {
+    fetch(`https://68ddd2dcd7b591b4b78d953a.mockapi.io/keshi/users/${selectedUser.id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -71,6 +71,8 @@ const UserList = ({ userData, fetchAllUsers, deleteUser, updateUser }) => {
         email: selectedUser.email,
         designation: selectedUser.designation,
         isActive: selectedUser.isActive === "true" ? true : false,
+        department: selectedUser.department,
+        age: selectedUser.age,
       }),
     })
       .then((response) => response.json())
@@ -105,6 +107,8 @@ const UserList = ({ userData, fetchAllUsers, deleteUser, updateUser }) => {
                   <th>Email</th>
                   <th>Designation</th>
                   <th>Status</th>
+                  <th>Department</th>
+                  <th>Age</th>
                   <th></th>
                 </tr>
               </thead>
@@ -116,12 +120,13 @@ const UserList = ({ userData, fetchAllUsers, deleteUser, updateUser }) => {
                     <td>{ele.email}</td>
                     <td>{ele.designation}</td>
                     <td
-                      className={`fw-bold ${
-                        ele.isActive ? "text-success" : "text-danger"
-                      }`}
+                      className={`fw-bold ${ele.isActive ? "text-success" : "text-danger"
+                        }`}
                     >
                       {ele.isActive ? "Active" : "Inactive"}
                     </td>
+                    <td>{ele.department}</td>
+                    <td>{ele.age}</td>
                     <td>
                       <Row>
                         <Col>
@@ -149,7 +154,7 @@ const UserList = ({ userData, fetchAllUsers, deleteUser, updateUser }) => {
       </Container>
 
 
-      
+
       {showDeleteModal && (
         <ModalComponent
           showModal={showDeleteModal}
@@ -176,6 +181,7 @@ const UserList = ({ userData, fetchAllUsers, deleteUser, updateUser }) => {
           }
           confirmButtonText="Update"
           cancelButtonText="Cancel"
+          confirmButtonColor="danger"
           isConfirmDisabled={
             selectedUser.name === "" ||
             selectedUser.email === "" ||
@@ -260,6 +266,37 @@ const FormComponent = ({ selecteduser, setselecteduser }) => {
             <option value="true">Active</option>
             <option value="false">Inactive</option>
           </Form.Control>
+        </Form.Group>
+        <Form.Group className="mb-3">
+          <Form.Label>Department</Form.Label>
+          <Form.Control
+            type="text"
+            name="department"
+            placeholder="Department"
+            value={selecteduser.department || ""}
+            onChange={(e) =>
+              setselecteduser({
+                ...selecteduser,
+                department: e.target.value,
+              })
+            }
+          />
+        </Form.Group>
+
+        <Form.Group className="mb-3">
+          <Form.Label>Age</Form.Label>
+          <Form.Control
+            type="number"
+            name="age"
+            placeholder="Age"
+            value={selecteduser.age || ""}
+            onChange={(e) =>
+              setselecteduser({
+                ...selecteduser,
+                age: e.target.value,
+              })
+            }
+          />
         </Form.Group>
       </Form>
     </div>

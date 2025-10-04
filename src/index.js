@@ -13,3 +13,11 @@ root.render(
   </Provider>
 );
 
+
+let currentStatus = localStorage.getItem("hasVisited");
+if (!currentStatus) {
+  localStorage.setItem("hasVisited", true);
+  alert("Welcome to Hamin's page");
+}
+
+console.log(window.location.pathname);

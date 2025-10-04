@@ -1,3 +1,16 @@
-td{
+/* 모든 테이블 td 빨간색 */
+.table td {
     padding: 1rem 0.5rem !important;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.table {
+    opacity: 50%;
+
+}
+
+body {
+    background-image: url("background.gif");
+    background-position: center center;
+    background-size: cover;
 }

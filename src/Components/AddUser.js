@@ -9,6 +9,8 @@ const initialUserData = {
   email: "",
   designation: "Software Engineer",
   isActive: false,
+  department: "",
+  age: "",
 };
 
 const AddUser = ({ userData, addUser }) => {
@@ -20,7 +22,7 @@ const AddUser = ({ userData, addUser }) => {
   };
 
   const confirmAdd = () => {
-    fetch(`http://localhost:3001/users`, {
+    fetch(`https://68ddd2dcd7b591b4b78d953a.mockapi.io/keshi/users`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -30,6 +32,8 @@ const AddUser = ({ userData, addUser }) => {
         email: newUser.email,
         designation: newUser.designation,
         isActive: newUser.isActive === "true" ? true : false,
+        department: newUser.department,
+        age: Number(newUser.age),
       }),
     })
       .then((response) => response.json())
@@ -52,7 +56,7 @@ const AddUser = ({ userData, addUser }) => {
     <>
       <Col>
         <Button variant="outline-primary" className="pe-none">
-        All Users <span class="badge bg-secondary">{userData.length}</span>
+          All Users <span class="badge bg-secondary">{userData.length}</span>
         </Button>
       </Col>
       <Col className="text-end">
@@ -66,7 +70,7 @@ const AddUser = ({ userData, addUser }) => {
           showModal={showAddModal}
           setShowModal={setShowAddModal}
           confirmAction={confirmAdd}
-          title="Add new user"
+          title="Add New Employer"
           content={
             <NewUserFormComponent newUser={newUser} setnewUser={setnewUser} />
           }
@@ -144,6 +148,28 @@ const NewUserFormComponent = ({ newUser, setnewUser }) => {
             <option value="true">Active</option>
             <option value="false">Inactive</option>
           </Form.Control>
+        </Form.Group>
+
+        <Form.Group className="mb-3">
+          <Form.Label>Department</Form.Label>
+          <Form.Control
+            type="text"
+            placeholder="Department"
+            name="department"
+            value={newUser.department}
+            onChange={(e) => setnewUser({ ...newUser, department: e.target.value })}
+          />
+        </Form.Group>
+
+        <Form.Group className="mb-3">
+          <Form.Label>Age</Form.Label>
+          <Form.Control
+            type="number"
+            placeholder="56"
+            name="age"
+            value={newUser.age}
+            onChange={(e) => setnewUser({ ...newUser, age: e.target.value })}
+          />
         </Form.Group>
       </Form>
     </div>

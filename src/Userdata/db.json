@@ -5,42 +5,54 @@
       "name": "Marco Jarvis",
       "email": "testuser22@t.com",
       "designation": "Sr. Software Engineer",
-      "isActive": false
+      "isActive": false,
+      "department": "A",
+      "age": 26
     },
     {
       "id": 2,
       "name": "Craig Morales",
       "email": "testuser5@test.com",
       "designation": "Tech Lead",
-      "isActive": true
+      "isActive": true,
+      "department": "A",
+      "age": 26
     },
     {
       "id": 3,
       "name": "Caitlin",
       "email": "testuser7@test.com",
       "designation": "Product Manager",
-      "isActive": false
+      "isActive": false,
+      "department": "A",
+      "age": 26
     },
     {
       "id": 4,
       "name": "Joseph Drake",
       "email": "testuser8@test.com",
       "designation": "Software Engineer",
-      "isActive": false
+      "isActive": false,
+      "department": "A",
+      "age": 26
     },
     {
       "id": 5,
       "name": "Surbhi Dighe",
       "email": "testuser9@test.com",
       "designation": "Software Engineer",
-      "isActive": false
+      "isActive": false,
+      "department": "A",
+      "age": 26
     },
     {
       "name": "Herry Singh",
       "email": "herry@test.com",
       "designation": "Sr. Software Engineer",
       "isActive": true,
-      "id": 6
+      "id": 6,
+      "department": "A",
+      "age": 26
     }
   ]
 }
